@@ -1,0 +1,99 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <!-- Mensagens -->
+  <div *ngIf="mensagem" class="alert alert-success">{{ mensagem }}</div>
+  <div *ngIf="erro" class="alert alert-error">{{ erro }}</div>
+
+  <!-- Formulário de Criação -->
+  <section class="form-section">
+    <h2>Criar Novo Benefício</h2>
+    <form (ngSubmit)="criarBeneficio()">
+      <div class="form-group">
+        <label>Nome:</label>
+        <input type="text" [(ngModel)]="novoBeneficio.nome" name="nome" required />
+      </div>
+      <div class="form-group">
+        <label>Descrição:</label>
+        <input type="text" [(ngModel)]="novoBeneficio.descricao" name="descricao" />
+      </div>
+      <div class="form-group">
+        <label>Valor:</label>
+        <input type="number" [(ngModel)]="novoBeneficio.valor" name="valor" step="0.01" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Criar</button>
+    </form>
+  </section>
+
+  <!-- Lista de Benefícios -->
+  <section class="list-section">
+    <h2>Lista de Benefícios</h2>
+    <table *ngIf="beneficios.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nome</th>
+          <th>Descrição</th>
+          <th>Valor</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let beneficio of beneficios">
+          <td>{{ beneficio.id }}</td>
+          <td>{{ beneficio.nome }}</td>
+          <td>{{ beneficio.descricao }}</td>
+          <td>R$ {{ beneficio.valor?.toFixed(2) }}</td>
+          <td>{{ beneficio.ativo ? 'Ativo' : 'Inativo' }}</td>
+          <td>
+            <button (click)="selecionarBeneficio(beneficio)" class="btn btn-edit">Editar</button>
+            <button (click)="deletarBeneficio(beneficio.id)" class="btn btn-delete">Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="beneficios.length === 0">Nenhum benefício cadastrado.</p>
+  </section>
+
+  <!-- Formulário de Edição -->
+  <section class="form-section" *ngIf="beneficioSelecionado">
+    <h2>Editar Benefício</h2>
+    <form (ngSubmit)="atualizarBeneficio()">
+      <div class="form-group">
+        <label>Nome:</label>
+        <input type="text" [(ngModel)]="beneficioSelecionado.nome" name="nomeEdit" required />
+      </div>
+      <div class="form-group">
+        <label>Descrição:</label>
+        <input type="text" [(ngModel)]="beneficioSelecionado.descricao" name="descricaoEdit" />
+      </div>
+      <div class="form-group">
+        <label>Valor:</label>
+        <input type="number" [(ngModel)]="beneficioSelecionado.valor" name="valorEdit" step="0.01" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Atualizar</button>
+      <button type="button" (click)="cancelarEdicao()" class="btn btn-secondary">Cancelar</button>
+    </form>
+  </section>
+
+  <!-- Formulário de Transferência -->
+  <section class="form-section">
+    <h2>Transferir Valores</h2>
+    <form (ngSubmit)="realizarTransferencia()">
+      <div class="form-group">
+        <label>Benefício Origem (ID):</label>
+        <input type="number" [(ngModel)]="transferencia.origemId" name="origemId" required />
+      </div>
+      <div class="form-group">
+        <label>Benefício Destino (ID):</label>
+        <input type="number" [(ngModel)]="transferencia.destinoId" name="destinoId" required />
+      </div>
+      <div class="form-group">
+        <label>Valor:</label>
+        <input type="number" [(ngModel)]="transferencia.valor" name="valorTransf" step="0.01" required />
+      </div>
+      <button type="submit" class="btn btn-primary">Transferir</button>
+    </form>
+  </section>
+</div>
